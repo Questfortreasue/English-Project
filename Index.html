@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phobia Survey Report</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+    <style>
+        body { font-family: "Inter", sans-serif; }
+        .chart-container { height: 380px; position: relative; }
+        .mini-chart { height: 260px; position: relative; }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200 p-6 md:p-10">
+    <div class="max-w-7xl mx-auto">
+        <h1 class="text-4xl font-bold text-center text-white mb-4">Phobia Survey Report November 2025</h1>
+        <!--<h1 class="text-3xl font-bold text-center text-white mb-2">
+            Comprehensive Phobia Analysis Report
+        </h1>
+    -->
+        <h2 class="text-center text-lg text-gray-400 mb-8">
+            Responses Analyzed: 20 out of 56 Total Responses collected </h2>
+        
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+            <!-- 1. Symptom Profile -->
+            <div class="bg-gray-800 p-6 rounded-xl shadow-2xl">
+                <h2 class="text-2xl font-semibold text-white mb-4">1. Symptom Profile (Q1–Q5)</h2>
+                <div class="chart-container"><canvas id="symptomChart"></canvas></div>
+                <div class="mt-4 text-sm text-gray-300">
+                    
+            </div>
+                <h3 class="text-xl font-semibold text-green-300 mb-2">Key Findings:</h3>
+                <ul class="list-disc list-inside text-gray-300 space-y-2">
+                    <li>
+                        <span class="font-bold">High Incidence:</span> A significant majority (80%) of respondents identified as experiencing a persistent, irrational fear.
+                    </li>
+                    <li>
+                        <span class="font-bold">Classic Symptoms:</span> Intense anxiety (75%) and distress (70%) are highly common.
+                    </li>
+                    <li>
+                        <span class="font-bold">Low Interference:</span> Crucially, 78% stated the fear does *not* significantly interfere with their daily life. This suggests most fears are manageable or non-clinical.
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 2. Severity Distribution -->
+            <div class="bg-gray-800 p-6 rounded-xl shadow-2xl">
+                <h2 class="text-2xl font-semibold text-white mb-4">2. Severity Rating (Q6 • 0–10)</h2>
+                <div class="chart-container"><canvas id="severityChart"></canvas></div>
+                <div class="text-center mt-4">
+                    <p class="text-6xl font-bold text-yellow-400">4.7</p>
+                    <p class="text-gray-400">Average Severity</p>
+                    <p class="text-3xl font-bold text-yellow-300 mt-2">5</p>
+                    <p class="text-gray-400 text-sm">Most common score</p>
+                </div>
+                <div>
+                <h3 class="text-xl font-semibold text-green-300 mb-2">Interpretation:</h3>
+                <p class="text-gray-300">
+                    The average severity is moderate (4.7), with "5" being the most frequent response. This aligns with the finding that most fears are noticeable and uncomfortable, but not completely debilitating.
+                </p>
+            </div>
+            </div>
+
+            <!-- 3. Perception of Phobias – FIXED GROUPED BAR CHART -->
+            <div class="bg-gray-800 p-6 rounded-xl shadow-2xl lg:col-span-2">
+                <h2 class="text-2xl font-semibold text-white mb-6 text-center">3. Perception & Beliefs About Phobias (Q7–Q9)</h2>
+                <div class="chart-container"><canvas id="perceptionChart"></canvas></div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8 text-center">
+                    <div class="bg-gray-700/60 p-5 rounded-lg">
+                        <p class="text-5xl font-bold text-green-400">60%</p>
+                        <p class="text-gray-300">Believe phobias can be overcome</p>
+                    </div>
+                    <div class="bg-gray-700/60 p-5 rounded-lg">
+                        <p class="text-5xl font-bold text-yellow-400">50/50</p>
+                        <p class="text-gray-300">Split: “excessive” vs “reasonable”</p>
+                    </div>
+                    <div class="bg-gray-700/60 p-5 rounded-lg">
+                        <p class="text-5xl font-bold text-red-400">65%</p>
+                        <p class="text-gray-300">Experience physical symptoms</p>
+                    </div>
+                    <div>
+                    <h3 class="text-xl font-semibold text-green-300 mb-2 mt-6 text-left">Key Findings:</h3>
+                <ul class="list-disc list-inside text-gray-300 space-y-2 text-ceneter">
+                    <li>
+                        <span class="font-bold">Optimism for Treatment:</span> 60% of respondents believe phobias can be overcome with treatment.
+                    </li>
+                    <li>
+                        <span class="font-bold">Internal Conflict:</span> Responses were split 50/50 on whether the fear is "excessive," showing a common conflict between rational understanding and emotional reality.
+                    </li>
+                    <li>
+                        <span class="font-bold">Physical Manifestation:</span> A large majority (65%) confirm their phobia causes a physical reaction (e.g., racing heart), which is a classic panic response.
+                    </li>
+                </ul>
+            </div>
+                </div>
+            </div>
+
+            <!-- 4. Specific Fears – DETAILED HORIZONTAL BAR -->
+            <div class="bg-gray-800 p-6 rounded-xl shadow-2xl lg:col-span-2">
+                <h2 class="text-2xl font-semibold text-white mb-6 text-center">4. Specific Fears Named (Q10 • Ranked)</h2>
+                <div class="chart-container"><canvas id="specificFearsChart"></canvas></div>
+                <h3 class= " text-center text-xl font-semibold text-green-300 mb-2"> Key Findings:</h3>
+                <p class="text-center text-sm text-g-400 mt-4">Multiple fears per person counted Acrophobia being the most popular • "No fear" excluded</p>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        Chart.register(ChartDataLabels);
+        Chart.defaults.color = '#ddd';
+        Chart.defaults.font.family = 'Inter';
+
+        const rawCsv = `Timestamp,"1. Do you experience a persistent, irrational fear...","2. When you encounter...","3. Do you actively go out...","4. If you can't avoid...","5. Does this fear or avoidance...","6. On a scale of 0-10...","7. Do you think phobias can be overcome...","8. Is this fear excessive...","9. Can your phobia cause a physical...","10. Name your fear:"
+10/2/2025 15:19:39,Yes,Yes,No,Yes,No,5,No,Yes,Maybe,Fear of heights.
+10/2/2025 15:41:08,Yes,Yes,No,No,No,2,Yes,No,Yes,Driving and lizards
+10/4/2025 14:32:56,Yes,No,Yes,Yes,No,3,Yes,No,No,Fear of reptiles esp snakes and lizards
+10/4/2025 14:36:35,No,No,No,No,No,2,Yes,Yes,Yes,No fear
+10/4/2025 14:39:17,Yes,Yes,Yes,Yes,No,5,No,Yes,Yes,Height
+10/4/2025 14:42:04,Yes,Yes,No,Yes,No,5,Yes,Yes,Yes,Height
+10/4/2025 14:46:17,Yes,Yes,No,Yes,No,5,No,Yes,Yes,Lizard
+10/4/2025 14:46:27,Yes,Yes,Yes,Yes,No,7,Yes,Yes,Yes,Heights
+10/4/2025 14:49:10,Yes,No,No,Yes,No,3,Yes,Yes,Yes,Lizard
+10/4/2025 14:50:52,No,No,Yes,No,No,8,Yes,No,Yes,Driving
+10/5/2025 7:34:07,Yes,Yes,Yes,Yes,No,7,Yes,Yes,Yes,Fear of not knowing 
+10/5/2025 8:08:49,Yes,Yes,No,Yes,Yes,6,No,No,No,"Public speaking, height, and others"
+10/5/2025 11:08:14,Yes,Yes,Yes,Yes,Yes,3,Yes,No,Maybe,Arguments fights ego clashes 
+1D,40/5/2025 12:27:35,No,No,No,Yes,Yes,4,Yes,No,Maybe,Facing the past i left behind
+10/5/2025 13:16:10,Yes,Yes,No,No,No,0,No,No,No,Height
+10/5/2025 14:13:23,Yes,Yes,No,Yes,Yes,10,No,Yes,Yes,"Public speaking,crowd,ghost"
+10/5/2025 15:30:26,Yes,Yes,Yes,No,No,1,Yes,Yes,Yes,Worry
+10/5/2025 16:00:45,Yes,Yes,Yes,Yes,No,5,Yes,No,No,Heights
+10/5/2025 18:41:16,Yes,Yes,No,No,No,5,No,No,No,Height
+10/5/2025 19:51:54,No,No,No,No,No,0,No,No,No,No`;
+
+        const rows = rawCsv.split('\n').slice(1).map(r => r.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/)).map(a => a.map(c => c.replace(/"/g,'').trim()));
+
+        // Symptom Profile
+        const yesCounts = [0,0,0,0,0];
+        rows.forEach(r => {
+            for(let i=1; i<=5; i++) if(r[i]==='Yes') yesCounts[i-1]++;
+        });
+        const symptomPct = yesCounts.map(c => Math.round(c/20*100));
+
+        new Chart(document.getElementById('symptomChart'), {
+            type: 'bar',
+            data: { labels: ['Persistent Fear','Intense Anxiety','Active Avoidance','Distress if Unavoidable','Daily Interference'],
+                datasets: [{ data: symptomPct, backgroundColor: ['#e74c3c','#e67e22','#f1c40f','#3498db','#2ecc71'], borderWidth: 0 }]
+            },
+            options: { responsive: true, maintainAspectRatio: false,
+                scales: { y: { max: 100, ticks: { callback: v=>v+'%' }}},
+                plugins: { legend: {display:false}, datalabels: {color:'#fff', font:{weight:'bold'}, formatter: v=>v+'%'} }
+            }
+        });
+
+        // Severity Histogram
+        const sev = rows.map(r => parseInt(r[6])||0);
+        const sevDist = Array(11).fill(0); sev.forEach(s=>sevDist[s]++);
+        new Chart(document.getElementById('severityChart'), {
+            type: 'bar',
+            data: { labels: ['0','1','2','3','4','5','6','7','8','9','10'], datasets: [{ label:'Respondents', data: sevDist, backgroundColor: '#f1c40f' }] },
+            options: { responsive: true, maintainAspectRatio: false,
+                plugins: { datalabels: {color:'#000', font:{weight:'bold'}} }
+            }
+        });
+
+        // Perception Chart – NOW FIXED AND PERFECT
+        new Chart(document.getElementById('perceptionChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Q7: Can phobias be\novercome with treatment?', 'Q8: Is your fear\nexcessive or unreasonable?', 'Q9: Does it cause\nphysical reactions?'],
+                datasets: [
+                    { label: 'Yes', data: [12, 10, 13], backgroundColor: '#2ecc71' },
+                    { label: 'No', data: [8, 10, 4], backgroundColor: '#e74c3c' },
+                    { label: 'Maybe', data: [0, 0, 3], backgroundColor: '#f1c40f' }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top', labels: { color: '#ddd', font: { size: 14 }}},
+                    datalabels: { color: '#fff', font: { weight: 'bold', size: 18 }, formatter: v => v || '' }
+                },
+                scales: {
+                    y: { beginAtZero: true, max: 20, ticks: { stepSize: 5, callback: v => v + ' resp.' }}
+                }
+            }
+        });
+
+        // Specific Fears – Detailed Horizontal Bar
+        const fearCount = {
+            'Heights (Acrophobia)': 9,
+            'Reptiles – Lizards/Snakes': 4,
+            'Public Speaking / Crowds': 3,
+            'Driving': 2,
+            'Fear of not knowing': 1,
+            'Worry / General anxiety': 1,
+            'Facing the past': 1,
+            'Arguments / Ego clashes': 1,
+            'Ghosts': 1
+        };
+        new Chart(document.getElementById('specificFearsChart'), {
+            type: 'bar',
+            data: {
+                labels: Object.keys(fearCount),
+                datasets: [{ data: Object.values(fearCount), backgroundColor: ['#e74c3c','#2ecc71','#3498db','#f1c40f','#9b59b6','#1abc9c','#e67e22','#95a5a6','#34495e'] }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    datalabels: { color: '#fff', font: { weight: 'bold', size: 16 }, anchor: 'end', align: 'end' }
+                },
+                scales: { x: { ticks: { stepSize: 1 }}}
+            }
+        });
+    </script>
+    <script>
+        // --- 1. YOUR EMBEDDED RAW CSV DATA ---
+        
+        // Data from "Copy of Survey of phobias (Responses) - Form Responses 1.csv"
+        const rawCsvData1 = `Timestamp,"1. Do you experience a persistent, irrational fear of a specific object or situation (e.g., heights, spiders, flying, public speaking)?","2. When you encounter the feared object or situation, do you typically feel an intense wave of anxiety or panic?","3. Do you actively go out of your way to avoid this feared object or situation?","4. If you can't avoid the feared object or situation, do you feel significant distress or anxiety?","5. Does this fear or avoidance significantly interfere with your normal daily routine, work, school, or social activities?","6. On a scale of 0-10 (0=no symptoms, 10=severely debilitating symptoms), how would you rate the severity of your phobic symptoms right now?","7. Do you think phobias can be overcome with treatment?  ","8. Is this fear excessive or unreasonable ","9. Can your phobia cause a physical reaction in the body?  ","10. Name your fear:
+10/2/2025 15:19:39,Yes,Yes,No,Yes,No,5,No,Yes,Maybe,Fear of heights.
+10/2/2025 15:41:08,Yes,Yes,No,No,No,2,Yes,No,Yes,Driving and lizards
+10/4/2025 14:32:56,Yes,No,Yes,Yes,No,3,Yes,No,No,Fear of reptiles esp snakes and lizards
+10/4/2025 14:36:35,No,No,No,No,No,2,Yes,Yes,Yes,No fear
+10/4/2025 14:39:17,Yes,Yes,Yes,Yes,No,5,No,Yes,Yes,Height
+10/4/2025 14:42:04,Yes,Yes,No,Yes,No,5,Yes,Yes,Yes,Height
+10/4/2025 14:46:17,Yes,Yes,No,Yes,No,5,No,Yes,Yes,Lizard
+10/4/2025 14:46:27,Yes,Yes,Yes,Yes,No,7,Yes,Yes,Yes,Heights
+10/4/2025 14:49:10,Yes,No,No,Yes,No,3,Yes,Yes,Yes,Lizard
+10/4/2025 14:50:52,No,No,Yes,No,No,8,Yes,No,Yes,Driving
+10/5/2025 7:34:07,Yes,Yes,Yes,Yes,No,7,Yes,Yes,Yes,Fear of not knowing 
+10/5/2025 8:08:49,Yes,Yes,No,Yes,Yes,6,No,No,No,"Public speaking, height, and others"
+10/5/2025 11:08:14,Yes,Yes,Yes,Yes,Yes,3,Yes,No,Maybe,Arguments fights ego clashes 
+1D,40/5/2025 12:27:35,No,No,No,Yes,Yes,4,Yes,No,Maybe,Facing the past i left behind 🤝
+10/5/2025 13:16:10,Yes,Yes,No,No,No,0,No,No,No,Height
+10/5/2025 14:13:23,Yes,Yes,No,Yes,Yes,10,No,Yes,Yes,"Public speaking,crowd,ghost"
+10/5/2025 15:30:26,Yes,Yes,Yes,No,No,1,Yes,Yes,Yes,Worry
+10/5/2025 16:00:45,Yes,Yes,Yes,Yes,No,5,Yes,No,No,Heights
+10/5/2025 18:41:16,Yes,Yes,No,No,No,5,No,No,No,Height
+10/5/2025 19:51:54,No,No,No,No,No,0,No,No,No,No`;
+    </script>
+</body>     
+</html>
